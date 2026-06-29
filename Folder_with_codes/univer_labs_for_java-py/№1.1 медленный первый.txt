@@ -1,0 +1,28 @@
+text = "([][]{}{(){}})"
+
+stack = []
+
+op_br = ['[', '{', '(']
+cls_br = [']', '}', ')']
+
+map = {
+    ']': '[',
+    '}': '{',
+    ')': '('
+}
+
+print('Input: str = ', text)
+
+for obj in text:
+    if obj in op_br:
+        stack.append(obj)
+    if obj in cls_br:
+        if not stack or map[obj] != stack[-1]:
+            break
+        stack.pop()
+
+
+if not stack:
+    print('Outout:', True)
+else:
+    print('Outout:', False)

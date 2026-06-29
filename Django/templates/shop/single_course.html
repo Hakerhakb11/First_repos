@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Course number{% endblock %}
+
+{% block content %}
+
+<h1 class=mt-5 align='center'>{{ courses.title }}</h1>
+<h2>Price: {{ courses.price }}</h2>
+<h2>Students quantity: {{ courses.students_qty }}</h2>
+<h2>Last updated at: {{ courses.created_at }}</h2>
+<button class= "btn btn-primary">Buy</button>
+{% endblock content %}

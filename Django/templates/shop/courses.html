@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Shop{% endblock %}
+
+{% block content %}
+
+<table class="table mt-5 table-bordered table-striped table-hover">
+    <thead class='table-dark'>
+        <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Students_qty</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for course in courses %}
+        <tr>
+            <th>
+                <a href="/{{ course.pk }}">{{ course.title }}</a>
+            </th>
+            <th>{{ course.category }}</th>
+            <th>{{ course.price }}</th>
+            <th>{{ course.students_qty }}</th>
+            <th><button class="btn btn-primary">Buy</button></th>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
